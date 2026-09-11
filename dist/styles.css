@@ -12,3 +12,13 @@
 .store small,.feature-label,.inside .eyebrow,.download .eyebrow,.eyebrow,.visual-caption,.principles span{font-size:12px}.orbit{max-width:112%}.footer{font-size:12px}.feature-preview img{user-select:none}
 @media(max-width:760px){.orbit{max-width:100%}.eyebrow{letter-spacing:1.2px}.nav-cta{font-size:12px}.footer{font-size:12px}}
 .today-preview img{top:0;transform:translateY(-33%)}
+
+.wordmark img{width:131.88%;left:-15.85%;top:50%;transform:translateY(-53.55%)}
+.orbit{height:auto;aspect-ratio:1;transform:none}
+.nav-cta{min-height:44px}
+.goals-preview img{top:0;transform:translateY(-42%)}
+@media(max-width:760px){.header{gap:16px}.header .wordmark{width:clamp(90px,28vw,118px)}.hero-visual{min-height:0;flex-direction:column;gap:28px;padding-top:24px}.hero-visual .orbit{top:80px}.floating-note{position:relative;left:auto;bottom:auto;transform:none;margin-top:8px}.visual-caption{position:static;margin:0}}
+
+.hero-visual{min-width:0}.phone{max-width:100%}.screen{height:auto;aspect-ratio:276/455}
+
+@media(max-width:360px){.hero h1{font-size:56px}}
