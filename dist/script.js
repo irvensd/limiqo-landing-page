@@ -5,7 +5,6 @@
     { url: config.appStoreUrl, host: 'apps.apple.com', label: 'Download on the', name: 'App Store' },
     { url: config.googlePlayUrl, host: 'play.google.com', label: 'Get it on', name: 'Google Play' }
   ];
-  let available = 0;
   [...stores.children].forEach((button, index) => {
     const listing = listings[index];
     try {
@@ -18,16 +17,9 @@
       link.innerHTML = button.innerHTML;
       link.querySelector('small').textContent = listing.label;
       button.replaceWith(link);
-      available++;
-    } catch { /* An unreleased listing remains clearly marked coming soon. */ }
+    } catch { /* Keep the button inactive until a valid store URL is configured. */ }
   });
   const copy = stores.cloneNode(true);
   copy.removeAttribute('data-stores');
   document.querySelector('#download-stores').append(copy);
-  if (available === 2) document.querySelectorAll('.availability').forEach(el => {
-    el.textContent = 'Available for iOS & Android.';
-  });
-  else if (available === 1) document.querySelectorAll('.availability').forEach(el => {
-    el.textContent = 'Choose your platform. More availability coming soon.';
-  });
 })();
