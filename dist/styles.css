@@ -11,3 +11,4 @@
 @media(min-width:480px) and (max-width:760px){.today-preview img{top:-264px}.goals-preview img{top:-365px}.ideas-preview img{top:-123px}}
 .store small,.feature-label,.inside .eyebrow,.download .eyebrow,.eyebrow,.visual-caption,.principles span{font-size:12px}.orbit{max-width:112%}.footer{font-size:12px}.feature-preview img{user-select:none}
 @media(max-width:760px){.orbit{max-width:100%}.eyebrow{letter-spacing:1.2px}.nav-cta{font-size:12px}.footer{font-size:12px}}
+.today-preview img{top:0;transform:translateY(-33%)}
