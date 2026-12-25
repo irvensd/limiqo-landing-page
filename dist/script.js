@@ -1,25 +1,38 @@
-(() => {
-  const stores = document.querySelector('[data-stores]');
-  const config = window.LIMIQO_CONFIG || {};
-  const listings = [
-    { url: config.appStoreUrl, host: 'apps.apple.com', label: 'Download on the', name: 'App Store' },
-    { url: config.googlePlayUrl, host: 'play.google.com', label: 'Get it on', name: 'Google Play' }
-  ];
-  [...stores.children].forEach((button, index) => {
-    const listing = listings[index];
-    try {
-      const url = new URL(listing.url);
-      if (url.protocol !== 'https:' || url.hostname !== listing.host) return;
-      const link = document.createElement('a');
-      link.className = button.className;
-      link.href = url.href;
-      link.setAttribute('aria-label', `Download Limiqo on the ${listing.name}`);
-      link.innerHTML = button.innerHTML;
-      link.querySelector('small').textContent = listing.label;
-      button.replaceWith(link);
-    } catch { /* Keep the button inactive until a valid store URL is configured. */ }
+const menu = document.querySelector('#menu');
+const links = document.querySelector('#links');
+const mobile = matchMedia('(max-width: 760px)');
+
+function showMenu(open) {
+  menu.hidden = !mobile.matches;
+  links.hidden = mobile.matches && !open;
+  menu.setAttribute('aria-expanded', String(open));
+}
+
+showMenu(false);
+mobile.addEventListener('change', () => showMenu(false));
+menu.addEventListener('click', () => showMenu(links.hidden));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) showMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !menu.hidden && !links.hidden) {
+    showMenu(false);
+    menu.focus();
+  }
+});
+
+const preview = document.querySelector('dialog');
+const image = preview.querySelector('img');
+document.querySelectorAll('.device').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!preview.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const shot = link.querySelector('img');
+    image.src = shot.currentSrc || shot.src;
+    image.alt = shot.alt;
+    preview.showModal();
   });
-  const copy = stores.cloneNode(true);
-  copy.removeAttribute('data-stores');
-  document.querySelector('#download-stores').append(copy);
-})();
+});
+preview.addEventListener('click', event => {
+  if (event.target === preview) preview.close();
+});
