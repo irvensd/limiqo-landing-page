@@ -3,9 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fcfaf6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101011" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fcfaf6">
+  <script>
+    // Apply the saved palette before the first paint.
+    try {
+      if (localStorage.getItem('limiqo-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch { /* Storage may be blocked. Start in light mode. */ }
+  </script>
   <title>Limiqo — Less noise. More done.</title>
   <meta name="description" content="Capture ideas, organize projects and make time for what matters. Limiqo is an offline planner for iPhone and iPhone Duo.">
   <meta property="og:title" content="Limiqo — Less noise. More done.">
@@ -18,9 +25,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="brand" href="#top" aria-label="Limiqo home">
-    <picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-dark.svg"><img src="assets/symbol-light.svg" alt=""></picture>
+    <picture><source media="not all" data-dark srcset="assets/symbol-dark.svg"><img src="assets/symbol-light.svg" alt=""></picture>
     <img class="word" src="assets/wordmark.svg" alt="Limiqo">
   </a>
+  <button id="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="moon" d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/>
+      <g class="sun">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+      </g>
+    </svg>
+  </button>
   <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu" hidden></button>
   <nav id="links" aria-label="Main">
     <a href="#features">Features</a>
@@ -40,7 +56,7 @@
     <div class="paper">
       <a class="device" href="assets/today-light.png" aria-label="Enlarge Today screenshot">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/today-dark.png">
+            <source media="not all" data-dark srcset="assets/today-dark.png">
             <img src="assets/today-light.png" width="1206" height="2622" fetchpriority="high" alt="Today — Priorities and upcoming meetings">
           </picture>
         </a>
@@ -55,7 +71,7 @@
         <p>Save an idea now. Decide what to do with it later.</p>
         <a class="device" href="assets/capture-light.png" aria-label="Enlarge Capture screenshot">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/capture-dark.png">
+            <source media="not all" data-dark srcset="assets/capture-dark.png">
             <img src="assets/capture-light.png" width="1206" height="2622" loading="lazy" alt="Capture — An idea saved to the inbox">
           </picture>
         </a>
@@ -65,7 +81,7 @@
         <p>Keep tasks and goals with the projects they belong to.</p>
         <a class="device" href="assets/workspace-light.png" aria-label="Enlarge Workspace screenshot">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/workspace-dark.png">
+            <source media="not all" data-dark srcset="assets/workspace-dark.png">
             <img src="assets/workspace-light.png" width="1206" height="2622" loading="lazy" alt="Workspace — Projects, training, goals and routines">
           </picture>
         </a>
@@ -75,7 +91,7 @@
         <p>Find a gap in your schedule and give a task a start time.</p>
         <a class="device" href="assets/plan-light.png" aria-label="Enlarge Plan screenshot">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/plan-dark.png">
+            <source media="not all" data-dark srcset="assets/plan-dark.png">
             <img src="assets/plan-light.png" width="1206" height="2622" loading="lazy" alt="Plan — An agenda with time blocks">
           </picture>
         </a>
@@ -90,13 +106,13 @@
     </div>
     <a class="device" href="assets/review-light.png" aria-label="Enlarge Review screenshot">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/review-dark.png">
+            <source media="not all" data-dark srcset="assets/review-dark.png">
             <img src="assets/review-light.png" width="2853" height="2007" loading="lazy" alt="Review — Weekly totals alongside completed tasks on iPhone Duo">
           </picture>
         </a>
   </section>
   <section id="privacy">
-    <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icon-dark.svg"><img src="assets/icon-light.svg" width="92" height="92" alt=""></picture>
+    <picture><source media="not all" data-dark srcset="assets/icon-dark.svg"><img src="assets/icon-light.svg" width="92" height="92" alt=""></picture>
     <h2>Your plans stay yours.</h2>
     <p>Limiqo works offline. No account required.<br>Calendar and Health access are optional.</p>
     <a class="button" href="mailto:support@limiqo.com">Get in touch</a>
@@ -104,7 +120,7 @@
 </main>
 <footer class="wrap">
   <a class="brand" href="#top" aria-label="Limiqo home">
-    <picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-dark.svg"><img src="assets/symbol-light.svg" alt=""></picture>
+    <picture><source media="not all" data-dark srcset="assets/symbol-dark.svg"><img src="assets/symbol-light.svg" alt=""></picture>
     <img class="word" src="assets/wordmark.svg" alt="Limiqo">
   </a>
   <a href="mailto:support@limiqo.com">support@limiqo.com</a>
